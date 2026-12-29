@@ -5,10 +5,10 @@
  */
 const CONFIG = {
   siteUrl: "https://offgridslayer.com",
-  freeSpecPdfUrl: "https://payhip.com/offgridslayer", // Replace with Payhip $0 product or direct PDF URL
+  freeSpecPdfUrl: "", // Paste Payhip $0 product or direct PDF URL when live
   leadFormEndpoint: "", // Optional: Formspree / MailerLite / Kit POST endpoint
   links: {
-    shop: "https://shop.offgridslayer.com", // Fourthwall custom domain (or Payhip storefront)
+    shop: "", // Paste Fourthwall / Payhip URL when live
     youtube: "https://www.youtube.com/@offgridslayer",
     instagram: "https://www.instagram.com/offgridslayer/",
     tiktok: "https://www.tiktok.com/@offgridslayer",
@@ -106,7 +106,16 @@ function wireOutboundLinks() {
 
   const pdfBtn = document.getElementById("direct-pdf-btn");
   if (pdfBtn) {
-    pdfBtn.setAttribute("href", decorateUrl(CONFIG.freeSpecPdfUrl, "free_spec_pdf"));
+    if (CONFIG.freeSpecPdfUrl) {
+      pdfBtn.setAttribute("href", decorateUrl(CONFIG.freeSpecPdfUrl, "free_spec_pdf"));
+      pdfBtn.setAttribute("target", "_blank");
+      pdfBtn.setAttribute("rel", "noopener noreferrer");
+      pdfBtn.textContent = "Open Full Spec Sheet / PDF →";
+    } else {
+      pdfBtn.setAttribute("href", "#teardown-table");
+      pdfBtn.removeAttribute("target");
+      pdfBtn.textContent = "View Full Spec Table Below ↓";
+    }
   }
 }
 
@@ -285,12 +294,19 @@ function initLeadModal() {
         submitBtn.textContent = "Unlock Free Spec Sheet →";
       }
     } else {
-      // Honest preview mode when no backend endpoint is configured yet
       form.hidden = true;
-      readyMsg.textContent = "Preview unlocked (connect your Payhip / MailerLite / Formspree URL in app.js CONFIG to store emails automatically).";
+      readyMsg.textContent =
+        "The full 14-page downloadable PDF drops shortly. Meanwhile, scroll straight into the verified 10'×16' spec summary & 5 safety upgrades below.";
       readyBox.hidden = false;
     }
   });
+
+  const directBtn = document.getElementById("direct-pdf-btn");
+  if (directBtn) {
+    directBtn.addEventListener("click", () => {
+      if (!CONFIG.freeSpecPdfUrl) closeModal();
+    });
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
