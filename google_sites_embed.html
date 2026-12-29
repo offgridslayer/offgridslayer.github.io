@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  :root {
+    --bg: #0c1218;
+    --surface: #131c25;
+    --raised: #192430;
+    --line: rgba(242,237,226,0.14);
+    --gold: #e8a838;
+    --gold-ink: #121518;
+    --green: #7cd4a6;
+    --text: #f2ede2;
+    --muted: #98a8b8;
+    --danger-bg: rgba(229,107,85,0.16);
+    --danger-line: rgba(229,107,85,0.5);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 14px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .kicker {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  h2 { margin: 0 0 6px; font-size: 18px; line-height: 1.25; }
+  p { margin: 0; font-size: 13px; color: var(--muted); }
+  .btns { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+  .btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn-gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--gold-ink);
+  }
+  .btn-gold .kicker, .btn-gold small { color: rgba(18,21,24,0.78); }
+  .btn-green {
+    border-color: rgba(124,212,166,0.45);
+    background: linear-gradient(135deg, rgba(47,122,83,0.25), var(--surface));
+  }
+  .btn-green .kicker { color: var(--green); }
+  .btn strong { display: block; font-size: 15px; }
+  .btn small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .arrow { font-family: ui-monospace, monospace; font-size: 18px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  @media (max-width: 460px) { .grid { grid-template-columns: 1fr; } }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  label span { display: flex; justify-content: space-between; }
+  label b { font-family: ui-monospace, monospace; color: var(--text); }
+  input[type=range] { width: 100%; accent-color: var(--gold); }
+  .alert {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--danger-line);
+    background: var(--danger-bg);
+    color: #ffd3ca;
+    font-size: 12px;
+  }
+  .outs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 10px; }
+  @media (max-width: 460px) { .outs { grid-template-columns: repeat(2, 1fr); } }
+  .out {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 8px;
+  }
+  .out small { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; font-family: ui-monospace, monospace; }
+  .out b { display: block; font-size: 15px; color: var(--gold); font-family: ui-monospace, monospace; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  th, td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  tr:last-child th, tr:last-child td { border-bottom: none; }
+  th { width: 40%; font-family: ui-monospace, monospace; color: var(--muted); font-weight: 500; font-size: 11.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Replace the href URLs below with your Payhip / Fourthwall / social URLs -->
+  <div class="btns">
+    <a class="btn btn-gold" href="https://payhip.com/offgridslayer" target="_blank" rel="noopener noreferrer">
+      <div>
+        <span class="kicker">FREE DOWNLOAD</span>
+        <strong>5&deg;F (-15&deg;C) Winter Cabin Spec Sheet &amp; Solar BOM</strong>
+        <small>Cut list, R-values &amp; 5 safety upgrades before you build</small>
+      </div>
+      <span class="arrow">&rarr;</span>
+    </a>
+    <a class="btn btn-green" href="https://offgridslayer.com" target="_blank" rel="noopener noreferrer">
+      <div>
+        <span class="kicker">BLUEPRINT VAULT &amp; PRINTS</span>
+        <strong>Cutaway Packs ($29&ndash;$49) &amp; A2/A1 Wall Prints</strong>
+        <small>10 architectural cutaways + solar/water sizing sheet</small>
+      </div>
+      <span class="arrow">&rarr;</span>
+    </a>
+    <a class="btn" href="https://www.youtube.com/@offgridslayer" target="_blank" rel="noopener noreferrer">
+      <div>
+        <span class="kicker">FULL BREAKDOWNS</span>
+        <strong>Watch @offgridslayer on YouTube</strong>
+        <small>Architectural teardowns, thermal loops &amp; real build math</small>
+      </div>
+      <span class="arrow">&rarr;</span>
+    </a>
+  </div>
+
+  <!-- 60-Second Off-Grid Solar Calculator -->
+  <div class="card">
+    <span class="kicker">FREE ENGINEERING TOOL</span>
+    <h2>60-Second Solar &amp; LiFePO4 Sizing Calculator</h2>
+    <div class="grid">
+      <label><span>Daily Use <b id="vw">1,800 Wh</b></span><input id="wh" type="range" min="400" max="6000" step="100" value="1800"></label>
+      <label><span>Winter Sun <b id="vs">2.5 hrs</b></span><input id="sun" type="range" min="1.5" max="5.5" step="0.5" value="2.5"></label>
+      <label><span>Autonomy <b id="vd">2 days</b></span><input id="days" type="range" min="1" max="4" step="1" value="2"></label>
+      <label><span>Min Temp <b id="vt">25&deg;F (-4&deg;C)</b></span><input id="tmp" type="range" min="-10" max="70" step="5" value="25"></label>
+    </div>
+    <div class="alert" id="warn">
+      <b>STOP:</b> Below 32&deg;F (0&deg;C) standard LiFePO4 batteries cannot be safely charged. Use heated box / low-temp BMS cutoff.
+    </div>
+    <div class="outs">
+      <div class="out"><small>Panels</small><b id="os">1,200 W</b></div>
+      <div class="out"><small>Battery</small><b id="ob">4.5 kWh</b></div>
+      <div class="out"><small>MPPT</small><b id="om">60 A</b></div>
+      <div class="out"><small>DIY Est.</small><b id="oc">$2,500</b></div>
+    </div>
+  </div>
+
+  <!-- Verified 10x16 Cabin Spec Summary -->
+  <div class="card">
+    <span class="kicker">TEARDOWN #001 &middot; AS-BUILT SPECS</span>
+    <h2>10'&times;16' Off-Grid Woods Cabin</h2>
+    <table>
+      <tr><th>Footprint</th><td>160 sq ft (14.86 m&sup2;) + 80 sq ft porch</td></tr>
+      <tr><th>Foundation</th><td>12 buried PT posts (~3'-6" / 1.07 m deep, no concrete)</td></tr>
+      <tr><th>R-Values</th><td>R-14.5 walls &middot; R-15&ndash;19 floor &middot; R-20.5 roof</td></tr>
+      <tr><th>Heating</th><td>Camp Chef Alpine stove + firebricks, 6" flue</td></tr>
+      <tr><th>Build Cost</th><td>~$5,000 (2021) &middot; ~$6,232 (2026 est. US retail)</td></tr>
+    </table>
+    <p style="margin-top:10px;font-size:11px;">Educational reference only &mdash; not stamped permit drawings. Some gear links may be affiliate links.</p>
+  </div>
+</div>
+
+<script>
+  const wh = document.getElementById('wh'), sun = document.getElementById('sun'),
+        days = document.getElementById('days'), tmp = document.getElementById('tmp');
+  function calc() {
+    const w = +wh.value, s = +sun.value, d = +days.value, tf = +tmp.value;
+    const tc = Math.round((tf - 32) * 5 / 9);
+    document.getElementById('vw').textContent = w.toLocaleString('en-US') + ' Wh';
+    document.getElementById('vs').textContent = s.toFixed(1) + ' hrs';
+    document.getElementById('vd').textContent = d + (d === 1 ? ' day' : ' days');
+    document.getElementById('vt').textContent = tf + '\u00b0F (' + (tc > 0 ? '+' : '') + tc + '\u00b0C)';
+    const n = Math.max(1, Math.ceil((w / (s * 0.76)) / 400));
+    const aw = n * 400;
+    const kwh = Math.ceil(((w * d) / 0.8) / 100) / 10;
+    const v = (kwh >= 7.5 || aw >= 2400) ? 48 : ((kwh >= 3.5 || aw >= 1200) ? 24 : 12);
+    const amp = Math.ceil((aw / v) * 1.15 / 5) * 5;
+    const est = Math.round((n * 185 + kwh * 290 + 380 + amp * 4.2) / 50) * 50;
+    document.getElementById('os').textContent = aw.toLocaleString('en-US') + ' W';
+    document.getElementById('ob').textContent = kwh.toFixed(1) + ' kWh';
+    document.getElementById('om').textContent = amp + ' A';
+    document.getElementById('oc').textContent = '$' + est.toLocaleString('en-US');
+    document.getElementById('warn').style.display = tf <= 32 ? 'block' : 'none';
+  }
+  [wh, sun, days, tmp].forEach(el => el.addEventListener('input', calc));
+  calc();
+</script>
+</body>
+</html>

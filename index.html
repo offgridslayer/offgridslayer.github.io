@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OffGridSlayer — Off-Grid Cabin Cutaways, Blueprints &amp; Solar Math</title>
+  <meta name="description" content="Architectural 3D cutaways, verified cabin blueprints, solar &amp; LiFePO4 sizing math, and real build costs for off-grid builders. Free 5°F (-15°C) Winter Cabin Spec Sheet." />
+  <meta property="og:title" content="OffGridSlayer — Off-Grid Cabin Engineering, Visualized" />
+  <meta property="og:description" content="Download the free 5°F (-15°C) Winter Cabin Spec Sheet &amp; Solar BOM, explore verified cutaway blueprints, and size your off-grid solar system in 60 seconds." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/cabin-cutaway.jpg" />
+  <meta name="theme-color" content="#0d131a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1.5' y='1.5' width='37' height='37' rx='6' fill='%23141d26' stroke='%23e8a838' stroke-width='2'/%3E%3Cpath d='M8 21L20 11L32 21' stroke='%23e8a838' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 19V29H28V19' stroke='%23f2ede2' stroke-width='2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Brand Header -->
+    <header class="site-header" id="top">
+      <div class="brand-row">
+        <a href="#top" class="brand-mark" aria-label="OffGridSlayer Home">
+          <svg class="brand-logo" viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="37" height="37" rx="6" fill="#141d26" stroke="#e8a838" stroke-width="1.5"/>
+            <path d="M8 21L20 11L32 21" stroke="#e8a838" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 19V29H28V19" stroke="#f2ede2" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M20 11V29" stroke="#e8a838" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+            <path d="M16 29V23.5H20V29" stroke="#2f7a53" stroke-width="1.6"/>
+            <path d="M25.5 14V11H28V16" stroke="#f2ede2" stroke-width="1.4"/>
+          </svg>
+          <div class="brand-text">
+            <h1 class="brand-title">OFFGRID<span>SLAYER</span></h1>
+            <p class="brand-handle">@offgridslayer &middot; offgridslayer.com</p>
+          </div>
+        </a>
+        <div class="sheet-stamp" aria-label="Document reference">
+          <span>SHEET A-01</span>
+          <small>REV 2026.12</small>
+        </div>
+      </div>
+
+      <p class="brand-lead">
+        Architectural cutaways, solar &amp; LiFePO4 breakdowns, winter insulation &amp; real build costs.
+        <strong>No fluff. Just systems that survive off-grid.</strong>
+      </p>
+
+      <div class="metric-strip" role="list" aria-label="Featured teardown specifications">
+        <div class="metric-item" role="listitem">
+          <span class="metric-val">160 sq ft</span>
+          <span class="metric-lbl">14.9 m&sup2; enclosed</span>
+        </div>
+        <div class="metric-divider" aria-hidden="true"></div>
+        <div class="metric-item" role="listitem">
+          <span class="metric-val">5&deg;F</span>
+          <span class="metric-lbl">(-15&deg;C) winter spec</span>
+        </div>
+        <div class="metric-divider" aria-hidden="true"></div>
+        <div class="metric-item" role="listitem">
+          <span class="metric-val">~$6,232</span>
+          <span class="metric-lbl">2026 retail est.</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Interactive Text-Free Cutaway Hero -->
+      <section class="cutaway-card" aria-label="Interactive winter cabin cutaway">
+        <div class="cutaway-stage" id="cutaway-stage">
+          <img
+            src="assets/cabin-cutaway.jpg"
+            alt="Cross-section cutaway illustration of a 10x16 off-grid winter cabin showing timber framing, insulation batts, wood stove chimney, forest green metal roof, and buried post foundation"
+            class="cutaway-img"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+          />
+          <div class="cutaway-scrim" aria-hidden="true"></div>
+
+          <!-- Clean HTML/CSS Engineering Callout Pins -->
+          <div class="hotspot-layer" id="hotspot-layer">
+            <button type="button" class="hotspot is-active" data-spec="roof" style="top: 23%; left: 46%;" aria-label="Inspect roof thermal assembly">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-tag">R-20.5 ROOF</span>
+            </button>
+            <button type="button" class="hotspot" data-spec="stove" style="top: 63%; left: 32%;" aria-label="Inspect wood stove and chimney assembly">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-tag">WOOD STOVE</span>
+            </button>
+            <button type="button" class="hotspot" data-spec="walls" style="top: 52%; left: 55%;" aria-label="Inspect wall insulation stack">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-tag">R-14.5 WALL</span>
+            </button>
+            <button type="button" class="hotspot" data-spec="foundation" style="top: 82%; left: 42%;" aria-label="Inspect buried timber post foundation">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-tag">12&times; POSTS</span>
+            </button>
+          </div>
+
+          <button type="button" class="view-toggle" id="toggle-hotspots-btn" aria-pressed="true">
+            Hide labels
+          </button>
+        </div>
+
+        <div class="spec-readout" id="spec-readout" aria-live="polite">
+          <div class="spec-readout-top">
+            <span class="spec-code" id="spec-code">ZONE 01 &middot; ROOF</span>
+            <span class="spec-status" id="spec-status">VERIFIED [COUNTED]</span>
+          </div>
+          <h2 class="spec-title" id="spec-title">Asymmetric Dual-Slope Roof &middot; ~R-20.5</h2>
+          <p class="spec-desc" id="spec-desc">
+            29-ga forest green ribbed steel &rarr; 2&times;4 flat purlins &rarr; 2&times;6 rafters (12' main + 7' porch) w/ R-19 Kraft batts &rarr; 1&times;8 T&amp;G pine ceiling. Upgrade tip: add synthetic anti-condensation underlayment.
+          </p>
+        </div>
+      </section>
+
+      <!-- Primary Link-in-Bio Action Stack -->
+      <section class="action-stack" aria-label="Primary resources and links">
+        <!-- #1 Primary Lead Magnet -->
+        <button type="button" class="link-card link-primary" id="open-spec-modal-btn">
+          <div class="link-body">
+            <span class="link-kicker">FREE DOWNLOAD &middot; LEAD MAGNET</span>
+            <span class="link-title">5&deg;F (-15&deg;C) Winter Cabin Spec Sheet &amp; Solar BOM</span>
+            <span class="link-meta">14-page teardown summary, cut list, R-values &amp; 5 safety upgrades</span>
+          </div>
+          <span class="link-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <!-- #2 Blueprint Vault / Shop -->
+        <a href="#shop-panel" class="link-card link-shop" id="shop-link" data-outbound="shop">
+          <div class="link-body">
+            <span class="link-kicker">BLUEPRINT VAULT &amp; PRINTS</span>
+            <span class="link-title">Cutaway Packs ($29&ndash;$49) &amp; A2/A1 Wall Prints</span>
+            <span class="link-meta">10 architectural cutaways + solar/water sizing sheet &middot; Print-ready art</span>
+          </div>
+          <span class="link-badge">SOON / SHOP</span>
+        </a>
+
+        <!-- #3 Interactive Solar Calculator -->
+        <a href="#solar-calc" class="link-card" id="jump-calc-link">
+          <div class="link-body">
+            <span class="link-kicker">FREE ENGINEERING TOOL</span>
+            <span class="link-title">60-Second Solar &amp; LiFePO4 Cabin Sizing Tool</span>
+            <span class="link-meta">Exact panels, battery kWh &amp; freezing-temp charge protection check</span>
+          </div>
+          <span class="link-arrow" aria-hidden="true">&darr;</span>
+        </a>
+
+        <!-- #4 Verified Build Breakdown Preview -->
+        <a href="#teardown-table" class="link-card" id="jump-teardown-link">
+          <div class="link-body">
+            <span class="link-kicker">TEARDOWN #001 &middot; 10'&times;16' CABIN</span>
+            <span class="link-title">As-Built Spec Table &amp; 5 Critical Safety Audits</span>
+            <span class="link-meta">~$5,000 (2021) vs. ~$6,232 (2026 US retail) &middot; Zero-concrete post grid</span>
+          </div>
+          <span class="link-arrow" aria-hidden="true">&darr;</span>
+        </a>
+      </section>
+
+      <!-- Social Channel Bar -->
+      <section class="social-bar" aria-label="Official OffGridSlayer channels">
+        <a href="#" class="social-btn" data-outbound="youtube" id="social-youtube">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+          </svg>
+          <span>YouTube</span>
+        </a>
+        <a href="#" class="social-btn" data-outbound="instagram" id="social-instagram">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Instagram</span>
+        </a>
+        <a href="#" class="social-btn" data-outbound="tiktok" id="social-tiktok">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.6a2.9 2.9 0 1 1-2-2.7V9.4a6.3 6.3 0 1 0 5.4 6.2V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9a4.8 4.8 0 0 1-1-.2Z"/>
+          </svg>
+          <span>TikTok</span>
+        </a>
+      </section>
+
+      <!-- Interactive Off-Grid Solar & LiFePO4 Calculator -->
+      <section class="panel" id="solar-calc" aria-labelledby="calc-heading">
+        <div class="panel-header">
+          <span class="panel-kicker">UTILITY &middot; CONCEPT #10</span>
+          <h2 id="calc-heading">Off-Grid Cabin Solar Sizing Calculator</h2>
+          <p class="panel-sub">Quick, conservative winter math. Sized for cold-weather reality &mdash; not brochure peak-sun claims.</p>
+        </div>
+
+        <div class="calc-grid">
+          <label class="field">
+            <span class="field-label">Daily Power Use <strong id="val-wh">1,800 Wh/day</strong></span>
+            <input type="range" id="input-wh" min="400" max="6000" step="100" value="1800" />
+            <small class="field-hint">Lights + Starlink (~1,000 Wh) &middot; Fridge + diesel heater (~2,200 Wh)</small>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Winter Peak Sun Hours <strong id="val-sun">2.5 hrs</strong></span>
+            <input type="range" id="input-sun" min="1.5" max="5.5" step="0.5" value="2.5" />
+            <small class="field-hint">US North / EU winter: 1.5&ndash;2.5 h &middot; Summer / South: 4&ndash;5.5 h</small>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Battery Autonomy <strong id="val-days">2 days</strong></span>
+            <input type="range" id="input-days" min="1" max="4" step="1" value="2" />
+            <small class="field-hint">No-sun overcast reserve (80% usable depth of discharge)</small>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Lowest Battery Temp <strong id="val-temp">25&deg;F (-4&deg;C)</strong></span>
+            <input type="range" id="input-temp" min="-10" max="70" step="5" value="25" />
+            <small class="field-hint">Unheated shed vs. insulated crawlspace / heated box</small>
+          </label>
+        </div>
+
+        <div class="calc-alert" id="temp-alert" role="alert">
+          <strong>STOP &mdash; LiFePO4 Charge Hazard below 32&deg;F (0&deg;C):</strong>
+          Charging standard LiFePO4 cells below freezing causes permanent lithium plating. Place batteries inside the heated cabin envelope, add a low-temp cutoff BMS, or use self-heating cells.
+        </div>
+
+        <div class="calc-outputs" aria-live="polite">
+          <div class="out-box">
+            <span class="out-label">Solar Array</span>
+            <span class="out-value" id="out-solar">1,000 W</span>
+            <span class="out-sub" id="out-panels">e.g. 3&times; 400W panels</span>
+          </div>
+          <div class="out-box">
+            <span class="out-label">LiFePO4 Bank</span>
+            <span class="out-value" id="out-battery">4.5 kWh</span>
+            <span class="out-sub" id="out-volt">12V or 24V system</span>
+          </div>
+          <div class="out-box">
+            <span class="out-label">MPPT Controller</span>
+            <span class="out-value" id="out-mppt">45 A</span>
+            <span class="out-sub" id="out-mppt-note">100V&ndash;150V VOC headroom</span>
+          </div>
+          <div class="out-box">
+            <span class="out-label">Est. DIY Cost</span>
+            <span class="out-value" id="out-cost">$2,150</span>
+            <span class="out-sub">vs. ~$3,800 portable unit</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Solar & Cabin Gear Affiliates -->
+      <section class="panel" id="gear-panel" aria-labelledby="gear-heading">
+        <div class="panel-header">
+          <span class="panel-kicker">VERIFIED GEAR SHORTLIST</span>
+          <h2 id="gear-heading">Solar, LiFePO4 &amp; Winter Hardware</h2>
+          <p class="panel-sub">Core brands referenced in our cutaway math. Links open official stores.</p>
+        </div>
+
+        <div class="gear-grid">
+          <a href="#" class="gear-item" data-outbound="ecoflow" id="gear-ecoflow">
+            <span class="gear-name">EcoFlow</span>
+            <span class="gear-role">Plug-and-play Delta power stations</span>
+            <span class="gear-go">Check prices &rarr;</span>
+          </a>
+          <a href="#" class="gear-item" data-outbound="renogy" id="gear-renogy">
+            <span class="gear-name">Renogy</span>
+            <span class="gear-role">DIY panels, MPPT &amp; 12V/48V kits</span>
+            <span class="gear-go">Check prices &rarr;</span>
+          </a>
+          <a href="#" class="gear-item" data-outbound="bluetti" id="gear-bluetti">
+            <span class="gear-name">BLUETTI</span>
+            <span class="gear-role">LiFePO4 backup &amp; expansion packs</span>
+            <span class="gear-go">Check prices &rarr;</span>
+          </a>
+          <a href="#" class="gear-item" data-outbound="signature" id="gear-signature">
+            <span class="gear-name">Signature Solar</span>
+            <span class="gear-role">48V server-rack DIY cabin systems</span>
+            <span class="gear-go">Check prices &rarr;</span>
+          </a>
+        </div>
+        <p class="disclosure-note">
+          Disclosure: Some gear links above are affiliate links. If you buy through them, OffGridSlayer may earn a small commission at zero extra cost to you.
+        </p>
+      </section>
+
+      <!-- Verified Blueprint Quick Table -->
+      <section class="panel" id="teardown-table" aria-labelledby="teardown-heading">
+        <div class="panel-header">
+          <span class="panel-kicker">TEARDOWN #001 &middot; AS-BUILT DATA</span>
+          <h2 id="teardown-heading">10'&times;16' Off-Grid Woods Cabin Spec Summary</h2>
+          <p class="panel-sub">Cross-verified from full build footage. US Imperial primary, Metric in parentheses.</p>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th scope="row">Enclosed Footprint</th>
+                <td>16'-0" &times; 10'-0" (160 sq ft / 14.86 m&sup2;)</td>
+              </tr>
+              <tr>
+                <th scope="row">Covered Porch</th>
+                <td>16'-0" &times; 5'-0" (80 sq ft / 7.43 m&sup2;)</td>
+              </tr>
+              <tr>
+                <th scope="row">Foundation</th>
+                <td>12 buried PT posts, ~3'-6" (1.07 m) deep, no concrete</td>
+              </tr>
+              <tr>
+                <th scope="row">Joist Free Span</th>
+                <td>8'-7" (2.62 m) clear w/ sandwich rims &amp; ledgers</td>
+              </tr>
+              <tr>
+                <th scope="row">Wall / Floor / Roof R</th>
+                <td>R-14.5 walls &middot; R-15&ndash;19 floor &middot; R-20.5 roof</td>
+              </tr>
+              <tr>
+                <th scope="row">Heating</th>
+                <td>Camp Chef Alpine cylinder stove + firebricks, 6" flue</td>
+              </tr>
+              <tr>
+                <th scope="row">Build Cost</th>
+                <td>~$5,000 (2021) &middot; ~$6,232 (2026 est. US retail)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="audit-drawer">
+          <summary>View 5 Critical Engineering &amp; Safety Upgrades</summary>
+          <ol class="audit-list">
+            <li><strong>NFPA 211 Hearth Pad (+~$120):</strong> Never set a wood stove directly on pine floorboards. Add cement board + 24-ga steel extending 18" (46 cm) in front of door.</li>
+            <li><strong>Full Class-A Exterior Chimney (+$350&ndash;$450):</strong> Replace single-wall exterior black pipe with double-wall insulated stainless to prevent creosote buildup in sub-zero winters.</li>
+            <li><strong>WRB House Wrap &amp; Siding (+$900&ndash;$1,500):</strong> Bare CDX plywood delaminates in 1&ndash;2 winters. Add breathable wrap, rain-screen strips, and steel/pine cladding.</li>
+            <li><strong>Roof Underlayment (+$250&ndash;$400):</strong> Stop &ldquo;metal roof rain&rdquo; condensation with synthetic felt/underlayment and eave-to-peak ridge ventilation.</li>
+            <li><strong>Hurricane Ties &amp; Bolts (+$85):</strong> Upgrade toenails to Simpson H2.5A rafter ties and 1/2" carriage bolts at porch beam &amp; rim posts.</li>
+          </ol>
+        </details>
+      </section>
+
+      <!-- Shop / Vault Info Anchor -->
+      <section class="panel panel-compact" id="shop-panel">
+        <div class="shop-row">
+          <div>
+            <span class="panel-kicker">COMING NEXT &middot; PHASE 3</span>
+            <h2 class="shop-title">Off-Grid Cabin Cutaway &amp; Systems Vault</h2>
+            <p class="panel-sub">10 architectural cutaways, BOM spreadsheets &amp; archival A2/A1 wall prints shipped globally (EU/UK/US taxes handled at checkout).</p>
+          </div>
+          <a href="#" class="btn-outline" data-outbound="shop" id="shop-waitlist-btn">Visit Shop &rarr;</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p class="footer-brand">&copy; 2026 OFFGRIDSLAYER &middot; @offgridslayer</p>
+      <p class="footer-legal">
+        Engineering reference only &mdash; not stamped permit drawings. Verify local frost depth, snow loads, setbacks, and NFPA 211 clearances with a licensed engineer before building.
+      </p>
+      <p class="footer-meta" id="footer-meta">
+        Contact: <a href="mailto:hello@offgridslayer.com">hello@offgridslayer.com</a>
+        &middot; <a href="mailto:hello@offgridslayer.com?subject=Brand%20Partnership%20%E2%80%94%20OffGridSlayer" id="footer-collab">Brand Partnerships</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Lead Magnet Modal -->
+  <div class="modal-backdrop" id="spec-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="close-spec-modal-btn" aria-label="Close download window">&times;</button>
+      <span class="panel-kicker">FREE SPEC SHEET &middot; INSTANT ACCESS</span>
+      <h2 id="modal-title">The 5&deg;F (-15&deg;C) Winter Cabin Spec Sheet &amp; Solar BOM</h2>
+      <p class="modal-desc">
+        Includes the 10'&times;16' lumber cut list, sandwich-beam free-span math, R-value envelope stack, and the 5 safety upgrades before you buy a single board.
+      </p>
+
+      <form class="lead-form" id="lead-form" novalidate>
+        <label class="field">
+          <span class="field-label">Email address</span>
+          <input type="email" id="lead-email" name="email" placeholder="builder@example.com" required autocomplete="email" />
+        </label>
+        <button type="submit" class="btn-primary" id="lead-submit-btn">Unlock Free Spec Sheet &rarr;</button>
+        <p class="form-note" id="lead-status" aria-live="polite">
+          Zero spam. One build-engineering note per new cutaway release.
+        </p>
+      </form>
+
+      <div class="download-ready" id="download-ready" hidden>
+        <p class="ready-msg" id="ready-msg"></p>
+        <a href="#" class="btn-primary" id="direct-pdf-btn" target="_blank" rel="noopener">Open Full Spec Sheet / PDF &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
