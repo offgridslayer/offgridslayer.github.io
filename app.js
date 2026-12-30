@@ -4,11 +4,13 @@
  * Leave leadFormEndpoint empty ("") to use preview mode until your form backend is connected.
  */
 const CONFIG = {
-  siteUrl: "https://offgridslayer.com",
-  freeSpecPdfUrl: "", // Paste Payhip $0 product or direct PDF URL when live
-  leadFormEndpoint: "", // Optional: Formspree / MailerLite / Kit POST endpoint
+  siteUrl: "https://offgridslayer.github.io",
+  cheatsheetPrice: "€9", // Update price label here (e.g. "$7", "$9", "$12")
+  freeSpecPdfUrl: "", // Paste Payhip/Gumroad $0 product or direct PDF URL when live
   links: {
-    shop: "", // Paste Fourthwall / Payhip URL when live
+    cheatsheetCheckout: "https://packindex.gumroad.com/l/kkzggp?wanted=true",
+    gumroadSubscribe: "https://packindex.gumroad.com/subscribe",
+    shop: "https://packindex.gumroad.com/",
     youtube: "https://www.youtube.com/@offgridslayer",
     instagram: "https://www.instagram.com/offgridslayer/",
     tiktok: "https://www.tiktok.com/@offgridslayer",
@@ -104,8 +106,9 @@ function wireOutboundLinks() {
     el.setAttribute("rel", isAffiliate ? "noopener noreferrer sponsored" : "noopener noreferrer");
   });
 
-  const pdfBtn = document.getElementById("direct-pdf-btn");
-  if (pdfBtn) {
+  ["direct-pdf-btn", "inline-direct-pdf-btn"].forEach((id) => {
+    const pdfBtn = document.getElementById(id);
+    if (!pdfBtn) return;
     if (CONFIG.freeSpecPdfUrl) {
       pdfBtn.setAttribute("href", decorateUrl(CONFIG.freeSpecPdfUrl, "free_spec_pdf"));
       pdfBtn.setAttribute("target", "_blank");
@@ -116,7 +119,7 @@ function wireOutboundLinks() {
       pdfBtn.removeAttribute("target");
       pdfBtn.textContent = "View Full Spec Table Below ↓";
     }
-  }
+  });
 }
 
 /* ---------- Cutaway Interactive Hotspots ---------- */
@@ -233,17 +236,14 @@ function initLeadModal() {
   const modal = document.getElementById("spec-modal");
   const openBtn = document.getElementById("open-spec-modal-btn");
   const closeBtn = document.getElementById("close-spec-modal-btn");
-  const form = document.getElementById("lead-form");
-  const emailInput = document.getElementById("lead-email");
-  const statusEl = document.getElementById("lead-status");
-  const readyBox = document.getElementById("download-ready");
-  const readyMsg = document.getElementById("ready-msg");
-  const submitBtn = document.getElementById("lead-submit-btn");
+  const directBtn = document.getElementById("direct-pdf-btn");
+  if (!modal || !openBtn || !closeBtn) return;
 
   function openModal() {
     modal.hidden = false;
     document.body.style.overflow = "hidden";
-    setTimeout(() => emailInput.focus(), 50);
+    const subBtn = document.getElementById("modal-gumroad-subscribe-btn");
+    if (subBtn) setTimeout(() => subBtn.focus(), 50);
   }
 
   function closeModal() {
@@ -259,49 +259,6 @@ function initLeadModal() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !modal.hidden) closeModal();
   });
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = emailInput.value.trim();
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      statusEl.textContent = "Please enter a valid email address.";
-      statusEl.classList.add("is-error");
-      emailInput.focus();
-      return;
-    }
-    statusEl.classList.remove("is-error");
-
-    if (CONFIG.leadFormEndpoint) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Unlocking…";
-      try {
-        const res = await fetch(CONFIG.leadFormEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ email, ...getUtmParams() }),
-        });
-        if (!res.ok) throw new Error("Endpoint rejected request");
-        form.hidden = true;
-        readyMsg.textContent = "You’re in. Open the 5°F (-15°C) Winter Cabin Spec Sheet below.";
-        readyBox.hidden = false;
-      } catch (_) {
-        statusEl.textContent = "Could not reach signup service. Please try again or use the direct link.";
-        statusEl.classList.add("is-error");
-        readyBox.hidden = false;
-        readyMsg.textContent = "Direct fallback link ready:";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Unlock Free Spec Sheet →";
-      }
-    } else {
-      form.hidden = true;
-      readyMsg.textContent =
-        "The full 14-page downloadable PDF drops shortly. Meanwhile, scroll straight into the verified 10'×16' spec summary & 5 safety upgrades below.";
-      readyBox.hidden = false;
-    }
-  });
-
-  const directBtn = document.getElementById("direct-pdf-btn");
   if (directBtn) {
     directBtn.addEventListener("click", () => {
       if (!CONFIG.freeSpecPdfUrl) closeModal();
@@ -309,8 +266,28 @@ function initLeadModal() {
   }
 }
 
+/* ---------- Paid Offer: Top 10 Mistakes Cheatsheet ---------- */
+function initCheatsheetOffer() {
+  document.querySelectorAll("[data-price]").forEach((el) => {
+    el.textContent = CONFIG.cheatsheetPrice;
+  });
+
+  const buyBtn = document.getElementById("buy-cheatsheet-btn");
+  const fallback = document.getElementById("checkout-fallback");
+  if (!buyBtn || !fallback) return;
+
+  if (!CONFIG.links.cheatsheetCheckout) {
+    buyBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      fallback.hidden = false;
+      fallback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   wireOutboundLinks();
+  initCheatsheetOffer();
   initCutawayHotspots();
   initSolarCalculator();
   initLeadModal();

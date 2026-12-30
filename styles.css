@@ -585,6 +585,7 @@ a {
   cursor: pointer;
 }
 
+.field input[type="text"],
 .field input[type="email"] {
   width: 100%;
   padding: 11px 12px;
@@ -595,6 +596,7 @@ a {
   font-size: 0.92rem;
 }
 
+.field input[type="text"]:focus,
 .field input[type="email"]:focus {
   outline: none;
   border-color: var(--gold);
@@ -1013,3 +1015,240 @@ a {
     font-size: 0.76rem;
   }
 }
+
+/* ---------- Paid Offer: Top 10 Mistakes Cheatsheet ---------- */
+.link-price-pill {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--gold-ink);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.offer-panel {
+  padding: 0;
+  overflow: hidden;
+  border-color: rgba(232, 168, 56, 0.42);
+  box-shadow: var(--shadow-card);
+}
+
+.offer-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0a1016;
+  border-bottom: 1px solid var(--line);
+}
+
+.offer-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.offer-media-tag {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(232, 168, 56, 0.5);
+  background: rgba(12, 18, 24, 0.85);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.offer-header {
+  padding: 16px 16px 0;
+  margin-bottom: 12px;
+}
+
+.offer-features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+@media (min-width: 520px) {
+  .offer-features {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.offer-feat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.offer-feat strong {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.offer-feat-num {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.offer-checkout-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 16px 0;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(232, 168, 56, 0.3);
+  background: rgba(232, 168, 56, 0.08);
+}
+
+@media (min-width: 540px) {
+  .offer-checkout-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.offer-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.offer-price {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.offer-price-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #7cd4a6;
+}
+
+.offer-price-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.offer-buy-btn {
+  width: 100%;
+  white-space: nowrap;
+  text-align: center;
+  padding: 12px 18px;
+}
+
+@media (min-width: 540px) {
+  .offer-buy-btn {
+    width: auto;
+  }
+}
+
+.checkout-fallback {
+  margin: 12px 16px 0;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(232, 168, 56, 0.35);
+  background: var(--surface-raised);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.checkout-fallback p {
+  margin: 0 0 10px;
+}
+
+.checkout-fallback code {
+  font-family: var(--font-mono);
+  color: var(--gold);
+}
+
+.checkout-fallback[hidden] {
+  display: none;
+}
+
+.offer-panel > :last-child {
+  margin-bottom: 18px;
+}
+
+/* ---------- Inline Lead Capture (Name + Email) ---------- */
+.lead-panel {
+  border-color: rgba(47, 122, 83, 0.45);
+  background: linear-gradient(180deg, rgba(47, 122, 83, 0.08) 0%, var(--surface) 60%);
+}
+
+.inline-lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lead-fields-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 520px) {
+  .lead-fields-row {
+    grid-template-columns: 1fr 1.35fr;
+  }
+}
+
+.sr-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lead-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 520px) {
+  .lead-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+  .lead-actions .btn-primary {
+    flex: 1;
+  }
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
